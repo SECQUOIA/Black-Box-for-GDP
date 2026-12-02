@@ -19,9 +19,11 @@ For each configuration, the source ran PyNomad (PyNomadBBO 4.6.0) on the 12 to 1
 `data/run_objmassprodcrys_sum_corrected_nomad.csv` is the corrected-model table of that work, copied unchanged from commit `633cf923f07abba88970fa1fa816c4d06769751e` (`ds-mfg/simulation/data/corrected_model_pharmapy_current/`; SHA-256 `c44dd7b2...`, checked by `case.py`).
 For every configuration it stores:
 
-- `Best Objective Value`, `-(m_lom / 1e-4 + 2 d50)` with the production rate `m_lom` in kg/s and the median crystal size `d50` in micrometers (minimized);
+- `Best Objective Value`, `-(6e4 * m_dot + d10)` with the production rate `m_dot` (`Mass_Productivity_kg_s`, in kg/s) and the number-weighted mean crystal size `d10` (`Crystal_Size_um`, in micrometers, from `moments[1] / (moments[0] + 1e-6) * 1e6`) (minimized);
 - `g1_solub_path_con`, the solubility path constraint (feasible when at most zero; all 36 satisfy it);
 - `Evaluation Time`, the wall time in seconds of the inner optimization (91 to 1,019 s), charged as the cost of the evaluation.
+
+Note: `case.py` is kept byte-for-byte unchanged so archived campaign plans (`results/lomustine_simulation_20261031/` and `results/dsda_separable_20261101/`) continue to match its recorded `case_sha256`; its module docstring retains an earlier draft objective expression, whereas the vendored CSV and all archived runs use `-(6e4 * m_dot + d10)` above.
 
 The best configuration is `(PFR, batch, batch, batchU)` at -487.842; enumerating all 36 takes 5.3 h.
 

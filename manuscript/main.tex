@@ -484,7 +484,7 @@ The external variables \(\xi_1\), \(\xi_2\), and \(\xi_3\) index the three disju
 The unit models are available only as simulations, so Problem~\eqref{eqn:lomustine-gdp} is a GDP whose disjuncts have no algebraic form for the conventional GDP methods.
 
 For each configuration, \texttt{NOMAD} optimizes 12 to 16 normalized operating inputs, including reactor temperatures and residence times, the reagent concentration, the cooling profile, and the crystallizer residence times, with 60 simulations, which solves Problem~\eqref{eqn:sim-sub} approximately.
-The objective \(-(\dot m/10^{-4}+2d_{50})\), with the production rate \(\dot m\) in kg/s and the median crystal size \(d_{50}\) in \(\mu\)m, rewards both quantities, and a solubility path constraint prevents crystallization before the crystallizer; all 36 configurations satisfy it.
+The objective \(-(6\times10^{4}\,\dot m+d_{10})\), with the production rate \(\dot m\) in kg/s and the number-weighted mean crystal size \(d_{10}\) in \(\mu\)m, rewards both quantities, and a solubility path constraint prevents crystallization before the crystallizer; all 36 configurations satisfy it.
 These inner optimizations take 91 to 1,019~s per configuration, so evaluating every configuration takes 5.3~h.
 All methods read the stored results of these inner optimizations, so they evaluate the same \(\Phi(\boldsymbol\xi)\), and each evaluation is charged its recorded inner-optimization time.
 The reference configuration is a PFR followed by a batch reactor and the batch crystallizer, \(\boldsymbol\xi=(3,1,1)\), with \(f_{\mathrm{ref}}=-487.842\); the second-best configuration replaces the PFR by a CSTR and lies 0.8\% above it.
@@ -948,7 +948,7 @@ When the objective is the capital cost of each flowsheet at its optimized operat
 \begin{table}[htbp]
 \centering
 \caption{\texttt{Lomustine}: target hits and median full-run completion times of the six DFO methods and uniform sampling, with ten runs per method and budget.
-The objective is \(-(\dot m/10^{-4}+2d_{50})\), and a target hit is a run whose best objective lies within \(10^{-5}\max\{1,|f_{\mathrm{ref}}|\}\) of the reference objective \(f_{\mathrm{ref}}=-487.842\) (Equation~\eqref{eqn:target}).
+The objective is \(-(6\times10^{4}\,\dot m+d_{10})\), and a target hit is a run whose best objective lies within \(10^{-5}\max\{1,|f_{\mathrm{ref}}|\}\) of the reference objective \(f_{\mathrm{ref}}=-487.842\) (Equation~\eqref{eqn:target}).
 The reference is the best of the 36 simulated configurations, in which a plug-flow reactor (PFR) is followed by a batch reactor and the batch crystallizer.
 The completion time of a run adds its search time to the recorded wall time of the \texttt{PharmaPy} simulation-based optimization of every evaluated configuration; medians are over all ten runs, including target misses, and evaluating all 36 configurations takes 5.3~h.}
 \label{tab:lomustine}
@@ -968,7 +968,7 @@ The completion time of a run adds its search time to the recorded wall time of t
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item \(\dot m\): production rate (kg/s); \(d_{50}\): median crystal size (\(\mu\)m); \(f_{\mathrm{ref}}\): reference objective; \(B\): evaluation budget; Uniform: uniform sampling without replacement.
+\item \(\dot m\): production rate (kg/s); \(d_{10}\): number-weighted mean crystal size (\(\mu\)m); \(f_{\mathrm{ref}}\): reference objective; \(B\): evaluation budget; Uniform: uniform sampling without replacement.
 Bold: most target hits and shortest median completion time for each budget, including ties.
 \end{tablenotes}
 \end{threeparttable}
