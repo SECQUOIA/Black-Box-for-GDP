@@ -1,8 +1,11 @@
 """Check the lomustine simulation case and reproduce its analysis from the run archive."""
 
+import csv
 import importlib.util
 from pathlib import Path
 import zipfile
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results/lomustine_simulation_20261031"
@@ -102,3 +105,32 @@ def test_capex_variant_reproduces_from_its_archive(tmp_path, monkeypatch):
     assert analyze.main(["--runs", str(tmp_path / "capex"), "--output", str(tmp_path / "out")]) == 0
     expected = RESULTS / "variants/capex/analysis/conditions.csv"
     assert (tmp_path / "out/conditions.csv").read_bytes() == expected.read_bytes()
+
+
+def test_stored_objective_matches_mass_productivity_and_d10_formula():
+    with open(case.DATA, newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 36
+    legacy_diffs = []
+    for row in rows:
+        objective = float(row["Best Objective Value"])
+        mass_prod = float(row["Mass_Productivity_kg_s"])
+        d10 = float(row["Crystal_Size_um"])
+        assert objective == pytest.approx(-(6.0e4 * mass_prod + d10), rel=1e-12, abs=1e-12)
+        legacy_diffs.append(abs(objective - -(mass_prod / 1.0e-4 + 2.0 * d10)))
+    assert max(legacy_diffs) > 100.0
+
+
+def test_manuscript_and_readme_document_stored_lomustine_objective():
+    for rel_path in ("manuscript/main.tex", "manuscript/supplementary.tex"):
+        text = (ROOT / rel_path).read_text(encoding="utf-8")
+        assert r"\(-(6\times10^{4}\,\dot m+d_{10})\)" in text, rel_path
+        assert "number-weighted mean crystal size" in text, rel_path
+        for stale in ("d_{50}", "median crystal size", r"\dot m/10^{-4}"):
+            assert stale not in text, f"{rel_path} still contains {stale!r}"
+
+    readme = (ROOT / "experiments/lomustine_simulation/README.md").read_text(encoding="utf-8")
+    assert "-(6e4 * m_dot + d10)" in readme
+    assert "number-weighted mean crystal size" in readme
+    for stale in ("m_lom / 1e-4", "median crystal size", "2 d50"):
+        assert stale not in readme, f"README still contains {stale!r}"

@@ -453,7 +453,7 @@ Bold: most target hits for each budget, including ties.
 \begin{table}[htbp]
 \centering
 \caption{\texttt{Lomustine}: objective of every configuration after the simulation-based optimization of its operating inputs, and the wall time of that optimization, with one optimization per configuration.
-The objective is \(-(\dot m/10^{-4}+2d_{50})\), and each configuration combines a first reactor, a second reactor, and a crystallizer.
+The objective is \(-(6\times10^{4}\,\dot m+d_{10})\), and each configuration combines a first reactor, a second reactor, and a crystallizer.
 The reference configuration, a plug-flow reactor followed by a batch reactor and the batch crystallizer, has the lowest objective.}
 \label{tab:supp-lomustine}
 \footnotesize
@@ -476,7 +476,7 @@ R01 & R02 & batch & 1 MSMPR & 2 MSMPR & 3 MSMPR & batch & 1 MSMPR & 2 MSMPR & 3 
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item \(\dot m\): production rate (kg/s); \(d_{50}\): median crystal size (\(\mu\)m); R01, R02: first and second reactor; CSTR: continuous stirred-tank reactor; PFR: plug-flow reactor; batch, 1 to 3 MSMPR: batch crystallizer or one to three mixed-suspension, mixed-product-removal (MSMPR) stages.
+\item \(\dot m\): production rate (kg/s); \(d_{10}\): number-weighted mean crystal size (\(\mu\)m); R01, R02: first and second reactor; CSTR: continuous stirred-tank reactor; PFR: plug-flow reactor; batch, 1 to 3 MSMPR: batch crystallizer or one to three mixed-suspension, mixed-product-removal (MSMPR) stages.
 Bold: reference configuration.
 \end{tablenotes}
 \end{threeparttable}
